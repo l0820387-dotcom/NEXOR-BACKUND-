@@ -1,0 +1,26 @@
+# Render Blueprint: New -> Blueprint -> pick this repo (the file may also sit in the repo root; rootDir handles the folder).
+services:
+  - type: web
+    name: esports-op-backend      # the URL becomes https://esports-op-backend.onrender.com (Render adds a suffix if the name is taken)
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    plan: starter                 # "free" sleeps after 15 min idle: first payment/webhook after a sleep can fail. Use starter for real money.
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: FIREBASE_CONFIG
+        sync: false
+      # Optional (TranZUPI / ZapUPI tokens are normally saved from the Admin app instead)
+      - key: TRANZUPI_USER_TOKEN
+        sync: false
+      - key: UPITRANZACT_CREDENTIALS
+        sync: false
+      - key: ZAPUPI_API_KEY
+        sync: false
